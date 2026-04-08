@@ -6,20 +6,36 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		EABE98152EA95581002A0299 /* libglfw.3.4.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = EABE98142EA95581002A0299 /* libglfw.3.4.dylib */; };
+		EABE98172EA955D9002A0299 /* libvulkan.1.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = EABE98162EA955D9002A0299 /* libvulkan.1.dylib */; };
+		EABE98192EA955E2002A0299 /* libvulkan.1.4.328.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = EABE98182EA955E2002A0299 /* libvulkan.1.4.328.dylib */; };
+		EABE981A2EA95623002A0299 /* libvulkan.1.4.328.dylib in Copy Files */ = {isa = PBXBuildFile; fileRef = EABE98182EA955E2002A0299 /* libvulkan.1.4.328.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		EABE981B2EA95623002A0299 /* libvulkan.1.dylib in Copy Files */ = {isa = PBXBuildFile; fileRef = EABE98162EA955D9002A0299 /* libvulkan.1.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		EABE981C2EA95623002A0299 /* libglfw.3.4.dylib in Copy Files */ = {isa = PBXBuildFile; fileRef = EABE98142EA95581002A0299 /* libglfw.3.4.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+/* End PBXBuildFile section */
+
 /* Begin PBXCopyFilesBuildPhase section */
-		EABE98072EA95304002A0299 /* CopyFiles */ = {
+		EABE98072EA95304002A0299 /* Copy Files */ = {
 			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = /usr/share/man/man1/;
-			dstSubfolderSpec = 0;
+			buildActionMask = 12;
+			dstPath = "";
+			dstSubfolderSpec = 10;
 			files = (
+				EABE981A2EA95623002A0299 /* libvulkan.1.4.328.dylib in Copy Files */,
+				EABE981B2EA95623002A0299 /* libvulkan.1.dylib in Copy Files */,
+				EABE981C2EA95623002A0299 /* libglfw.3.4.dylib in Copy Files */,
 			);
-			runOnlyForDeploymentPostprocessing = 1;
+			name = "Copy Files";
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		EABE98092EA95304002A0299 /* VulkanTesting */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = VulkanTesting; sourceTree = BUILT_PRODUCTS_DIR; };
+		EABE98142EA95581002A0299 /* libglfw.3.4.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libglfw.3.4.dylib; path = ../../../../usr/local/lib/libglfw.3.4.dylib; sourceTree = "<group>"; };
+		EABE98162EA955D9002A0299 /* libvulkan.1.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libvulkan.1.dylib; path = ../../VulkanSDK/1.4.328.1/macOS/lib/libvulkan.1.dylib; sourceTree = "<group>"; };
+		EABE98182EA955E2002A0299 /* libvulkan.1.4.328.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libvulkan.1.4.328.dylib; path = ../../VulkanSDK/1.4.328.1/macOS/lib/libvulkan.1.4.328.dylib; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -35,6 +51,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				EABE98152EA95581002A0299 /* libglfw.3.4.dylib in Frameworks */,
+				EABE98172EA955D9002A0299 /* libvulkan.1.dylib in Frameworks */,
+				EABE98192EA955E2002A0299 /* libvulkan.1.4.328.dylib in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -45,6 +64,7 @@
 			isa = PBXGroup;
 			children = (
 				EABE980B2EA95304002A0299 /* VulkanTesting */,
+				EABE98132EA95581002A0299 /* Frameworks */,
 				EABE980A2EA95304002A0299 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -57,6 +77,16 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		EABE98132EA95581002A0299 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				EABE98182EA955E2002A0299 /* libvulkan.1.4.328.dylib */,
+				EABE98162EA955D9002A0299 /* libvulkan.1.dylib */,
+				EABE98142EA95581002A0299 /* libglfw.3.4.dylib */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -66,7 +96,7 @@
 			buildPhases = (
 				EABE98052EA95304002A0299 /* Sources */,
 				EABE98062EA95304002A0299 /* Frameworks */,
-				EABE98072EA95304002A0299 /* CopyFiles */,
+				EABE98072EA95304002A0299 /* Copy Files */,
 			);
 			buildRules = (
 			);
@@ -245,6 +275,15 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
+				HEADER_SEARCH_PATHS = (
+					/usr/local/include,
+					/Users/sueshim/VulkanSDK/1.4.328.1/macOS/include,
+				);
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../Frameworks";
+				LIBRARY_SEARCH_PATHS = (
+					/usr/local/lib,
+					/Users/sueshim/VulkanSDK/1.4.328.1/macOS/lib,
+				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Debug;
@@ -253,6 +292,15 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
+				HEADER_SEARCH_PATHS = (
+					/usr/local/include,
+					/Users/sueshim/VulkanSDK/1.4.328.1/macOS/include,
+				);
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../Frameworks";
+				LIBRARY_SEARCH_PATHS = (
+					/usr/local/lib,
+					/Users/sueshim/VulkanSDK/1.4.328.1/macOS/lib,
+				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Release;
